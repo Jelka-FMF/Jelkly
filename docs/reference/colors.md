@@ -19,15 +19,6 @@ rdeče (R), zelene (G) in modre (B) komponente.
 colors.rgbColor(255, 0, 255)
 ```
 
-### Barva HSL
-
-Z blokom [HSL](/reference/colors/hsl-color) lahko določite barvo glede na njen
-odtenek (H), nasičenost (S) in svetlost (L).
-
-```block
-colors.hslColor(0, 100, 50)
-```
-
 ### Barva HSV
 
 Z blokom [HSV](/reference/colors/hsv-color) lahko določite barvo glede na njen
@@ -35,6 +26,15 @@ odtenek (H), nasičenost (S) in vrednost (V).
 
 ```block
 colors.hsvColor(0, 100, 100)
+```
+
+### Barva HSL
+
+Z blokom [HSL](/reference/colors/hsl-color) lahko določite barvo glede na njen
+odtenek (H), nasičenost (S) in svetlost (L).
+
+```block
+colors.hslColor(0, 100, 50)
 ```
 
 ### Barva CMYK
@@ -57,15 +57,6 @@ rdeče (R), zelene (G) ali modre (B) komponente iz barve.
 colors.rgbComponent(RgbComponent.Red, colors.rgbColor(255, 0, 255))
 ```
 
-### Komponenta HSL
-
-Z blokom [komponenta HSL](/reference/colors/hsl-component) lahko pridobite vrednost
-komponente odtenka (H), nasičenosti (S) ali svetlosti (L) iz barve.
-
-```block
-colors.hslComponent(HslComponent.Hue, colors.rgbColor(255, 0, 255))
-```
-
 ### Komponenta HSV
 
 Z blokom [komponenta HSV](/reference/colors/hsv-component) lahko pridobite vrednost
@@ -73,6 +64,15 @@ komponente odtenka (H), nasičenosti (S) ali vrednosti (V) iz barve.
 
 ```block
 colors.hsvComponent(HsvComponent.Hue, colors.rgbColor(255, 0, 255))
+```
+
+### Komponenta HSL
+
+Z blokom [komponenta HSL](/reference/colors/hsl-component) lahko pridobite vrednost
+komponente odtenka (H), nasičenosti (S) ali svetlosti (L) iz barve.
+
+```block
+colors.hslComponent(HslComponent.Hue, colors.rgbColor(255, 0, 255))
 ```
 
 ### Komponenta CMYK

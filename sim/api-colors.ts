@@ -61,7 +61,7 @@ namespace pxsim.colors {
      * @param lightness the lightness of the color (0-100)
      */
     //% blockId=colors-hsl
-    //% help=colors/hsl-color weight=44
+    //% help=colors/hsl-color weight=43
     //% block="hue $hue|saturation $saturation|lightness $lightness"
     //% block.loc.sl="odtenek $hue|nasičenost $saturation|svetlost $lightness"
     //% jsdoc.loc.sl="Ustvari HSL barvo"
@@ -83,7 +83,7 @@ namespace pxsim.colors {
      * @param value the value of the color (0-100)
      */
     //% blockId=colors-hsv
-    //% help=colors/hsv-color weight=43
+    //% help=colors/hsv-color weight=44
     //% block="hue $hue|saturation $saturation|value $value"
     //% block.loc.sl="odtenek $hue|nasičenost $saturation|vrednost $value"
     //% jsdoc.loc.sl="Ustvari HSV barvo"
@@ -154,7 +154,7 @@ namespace pxsim.colors {
      * @param color the color to get the component from
      */
     //% blockId=colors-hsl-component
-    //% help=colors/hsl-component weight=34
+    //% help=colors/hsl-component weight=33
     //% block="component $component of $color"
     //% block.loc.sl="komponenta $component od $color"
     //% jsdoc.loc.sl="Vrne vrednost HSL komponente barve"
@@ -179,7 +179,7 @@ namespace pxsim.colors {
      * @param color the color to get the component from
      */
     //% blockId=colors-hsv-component
-    //% help=colors/hsv-component weight=33
+    //% help=colors/hsv-component weight=34
     //% block="component $component of $color"
     //% block.loc.sl="komponenta $component od $color"
     //% jsdoc.loc.sl="Vrne vrednost HSV komponente barve"
