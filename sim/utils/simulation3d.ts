@@ -148,6 +148,9 @@ function drawCoordinateSystem (ctx: CanvasRenderingContext2D, origin: Position, 
     let yaxis = getRotatedCoordinates(0, length, 0, alpha, -beta, -gama)
     let zaxis = getRotatedCoordinates(0, 0, length, alpha, -beta, -gama)
 
+    // Make sure axes render nicely on all scales
+    ctx.lineWidth = 0.5 * canvas.width / canvas.getBoundingClientRect().width
+
     // Draw x axis
     ctx.beginPath()
     ctx.moveTo(origin.y, origin.z)
