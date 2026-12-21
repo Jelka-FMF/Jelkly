@@ -148,21 +148,19 @@ namespace pxsim.shapes {
         for (const index of lights) {
             const { x, y, z } = normalizedPositions[index]
 
-            // Distance between point and line
-            let deltaKvadrat = (
-                Math.pow(b * (z - z0) - (y - y0) * c, 2) +
-                Math.pow(c * (x - x0) - (z - z0) * a, 2) +
-                Math.pow(a * (y - y0) - (x - x0) * b, 2)
-            ) / (
-                Math.pow(a, 2) +
-                Math.pow(b, 2) +
-                Math.pow(c, 2)
-            )
+            const dx = x - x0
+            const dy = y - y0
+            const dz = z - z0
 
-            let delta1 = Math.abs(a * (x - x0 - h * a / 2) + b * (y - y0 - h * b / 2) + c * (z - z0 - h * c / 2))
-            let delta2 = Math.abs(a * (x - x0 + h * a / 2) + b * (y - y0 + h * b / 2) + c * (z - z0 + h * c / 2))
+            const cx = b * dz - dy * c
+            const cy = c * dx - dz * a
+            const cz = a * dy - dx * b
 
-            if (deltaKvadrat <= r * r && delta1 + delta2 <= h) {
+            const dolzinaOsiKvadrat = a * a + b * b + c * c
+            const dolzinaOdOsiKvadrat = (cx * cx + cy * cy + cz * cz) / dolzinaOsiKvadrat
+            const dolzinaVzdolzOsiKvadrat = (a * dx + b * dy + c * dz) ** 2 / dolzinaOsiKvadrat
+
+            if (dolzinaOdOsiKvadrat <= r * r && dolzinaVzdolzOsiKvadrat <= (h / 2) ** 2) {
                 result.push(index)
             }
         }
