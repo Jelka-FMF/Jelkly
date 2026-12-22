@@ -41,6 +41,7 @@
         * [Krogla](/reference/shapes/ball)
         * [Sfera](/reference/shapes/sphere)
         * [Valj](/reference/shapes/cylinder)
+        * [Stožec](/reference/shapes/cone)
         * [Ravnina](/reference/shapes/plane)
         * [Primerjava z ravnino](/reference/shapes/plane-relation)
     * [Senzorji](/reference/sensors)

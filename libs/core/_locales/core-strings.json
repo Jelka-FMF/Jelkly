@@ -141,6 +141,7 @@
   "sensors.joystickDistance|block": "joystick distance",
   "sensors|block": "Sensors",
   "shapes.ball|block": "ball with center|x: $x0|y: $y0|z: $z0|radius $r||from lights $lights",
+  "shapes.cone|block": "cone with center|x: $x0|y: $y0|z: $z0|first rotation $psi|second rotation $ksi|radius $r|height $h||from lights $lights",
   "shapes.cylinder|block": "cylinder with center|x: $x0|y: $y0|z: $z0|first rotation $psi|second rotation $ksi|radius $r|height $h||from lights $lights",
   "shapes.planeRelation|block": "$relation than plane with point|x: $x0|y: $y0|z: $z0|first rotation $psi|second rotation $ksi||from lights $lights",
   "shapes.plane|block": "plane with point|x: $x0|y: $y0|z: $z0|first rotation $psi|second rotation $ksi|thickness $d||from lights $lights",

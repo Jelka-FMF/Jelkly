@@ -43,6 +43,15 @@ podanega s središčem, polmerom, višino in dvema rotacijama.
 shapes.cylinder(0, 0, 50, 0, 0, 20, 10)
 ```
 
+## Stožec
+
+Blok [stožec](/reference/shapes/cone) vrne seznam lučk, ki so znotraj stožca,
+podanega s središčem, polmerom osnovne ploskve, višino in dvema rotacijama.
+
+```block
+shapes.cone(0, 0, 50, 0, 270, 20, 60)
+```
+
 ## Ravnina
 
 Blok [ravnina](/reference/shapes/plane) vrne seznam lučk, ki se sekajo z ravnino,

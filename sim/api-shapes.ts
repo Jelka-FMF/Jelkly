@@ -169,6 +169,84 @@ namespace pxsim.shapes {
     }
 
     /**
+     * Get a list of lights intersecting with the cone
+     * @param x0 the x coordinate of the cone center
+     * @param y0 the y coordinate of the cone center
+     * @param z0 the z coordinate of the cone center
+     * @param psi the first rotation of the cone (in degrees)
+     * @param ksi the second rotation of the cone (in degrees)
+     * @param r the radius of the cone base
+     * @param h the height of the cone
+     * @param lights the list of lights to check
+     */
+    //% blockId=shapes-cone
+    //% help=shapes/cone weight=50
+    //% block="cone with center|x: $x0|y: $y0|z: $z0|first rotation $psi|second rotation $ksi|radius $r|height $h||from lights $lights"
+    //% block.loc.sl="stožec s središčem|x: $x0|y: $y0|z: $z0|prvo rotacijo $psi|drugo rotacijo $ksi|polmerom $r|višino $h||iz lučk $lights"
+    //% jsdoc.loc.sl="Vrni seznam lučk, ki se sekajo s stožcem"
+    //% x0.loc.sl="x koordinata središča stožca"
+    //% y0.loc.sl="y koordinata središča stožca"
+    //% z0.loc.sl="z koordinata središča stožca"
+    //% psi.loc.sl="prva rotacija stožca (v stopinjah)"
+    //% ksi.loc.sl="druga rotacija stožca (v stopinjah)"
+    //% r.loc.sl="polmer osnovne ploskve stožca"
+    //% h.loc.sl="višina stožca"
+    //% lights.loc.sl="seznam lučk, ki jih želimo preveriti"
+    //% inlineInputMode=external
+    //% z0.defl=50
+    //% psi.min=0 psi.max=360 psi.defl=0
+    //% ksi.min=0 ksi.max=360 ksi.defl=270
+    //% r.min=0 r.defl=20
+    //% h.min=0 h.defl=60
+    //% lights.shadow="lights-list"
+    export function cone (x0: number, y0: number, z0: number, psi: number, ksi: number, r: number, h: number, lights?: number[]): number[] {
+        // Default to all lights
+        if (lights === undefined) lights = Object.keys(positions).map(Number)
+
+        // Convert from RefCollection type
+        lights = fromRefCollection(lights)
+
+        if (r < 0 || h < 0) return toRefCollection([])
+
+        psi = degToRad(psi)
+        ksi = degToRad(ksi)
+
+        const a = Math.cos(psi) * Math.cos(ksi)
+        const b = Math.sin(psi) * Math.cos(ksi)
+        const c = Math.sin(ksi)
+
+        const axisLength = Math.sqrt(a * a + b * b + c * c)
+        const result: number[] = []
+
+        for (const index of lights) {
+            const { x, y, z } = normalizedPositions[index]
+
+            const dx = x - x0
+            const dy = y - y0
+            const dz = z - z0
+
+            const cx = b * dz - dy * c
+            const cy = c * dx - dz * a
+            const cz = a * dy - dx * b
+
+            const distanceAlongAxis = (a * dx + b * dy + c * dz) / axisLength
+            const distanceFromAxis = Math.sqrt(cx * cx + cy * cy + cz * cz) / axisLength
+
+            if (h === 0) {
+                if (distanceAlongAxis === 0 && distanceFromAxis <= r) result.push(index)
+                continue
+            }
+
+            if (distanceAlongAxis < -h / 2 || distanceAlongAxis > h / 2) continue
+
+            const radiusAtPosition = (r * (distanceAlongAxis + h / 2)) / h
+            if (distanceFromAxis <= radiusAtPosition) result.push(index)
+        }
+
+        return toRefCollection(result)
+    }
+
+    /**
      * Get a list of lights intersecting with the plane
      * @param x0 the x coordinate of the point in the plane
      * @param y0 the y coordinate of the point in the plane
@@ -179,7 +257,7 @@ namespace pxsim.shapes {
      * @param lights the list of lights to check
      */
     //% blockId=shapes-plane
-    //% help=shapes/plane weight=50
+    //% help=shapes/plane weight=49
     //% block="plane with point|x: $x0|y: $y0|z: $z0|first rotation $psi|second rotation $ksi|thickness $d||from lights $lights"
     //% block.loc.sl="ravnina s točko|x: $x0|y: $y0|z: $z0|prvo rotacijo $psi|drugo rotacijo $ksi|debelino $d||iz lučk $lights"
     //% jsdoc.loc.sl="Vrni seznam lučk, ki se sekajo z ravnino"
@@ -235,7 +313,7 @@ namespace pxsim.shapes {
      * @param lights the list of lights to check
      */
     //% blockId=shapes-plane-relation
-    //% help=shapes/plane-relation weight=50
+    //% help=shapes/plane-relation weight=48
     //% block="$relation than plane with point|x: $x0|y: $y0|z: $z0|first rotation $psi|second rotation $ksi||from lights $lights"
     //% block.loc.sl="$relation od ravnine s točko|x: $x0|y: $y0|z: $z0|prvo rotacijo $psi|drugo rotacijo $ksi||iz lučk $lights"
     //% jsdoc.loc.sl="Vrni seznam lučk, ki so v razmerju z ravnino"
